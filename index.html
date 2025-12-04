@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spice & Flavor — Indian Restaurant</title>
+  <meta name="description" content="Spice & Flavor — Authentic Indian cuisine. Menu, reservations, and reviews." />
+  <style>
+    :root{
+      --bg: #fef5f1;
+      --accent: #d97706; /* saffron/orange */
+      --muted: #6b6b6b;
+      --card: #fff;
+      --radius:12px;
+      --max-width:1100px;
+      color-scheme: light;
+      font-family: 'Segoe UI', Roboto, Arial, system-ui;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#1f2937}
+    .wrap{max-width:var(--max-width);margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#fef3c7,#fcd34d);display:grid;place-items:center;font-weight:800;color:var(--accent)}
+    h1{margin:0;font-size:22px}
+    nav{display:flex;gap:10px}
+    .btn{background:transparent;border:1px solid transparent;padding:8px 12px;border-radius:10px;cursor:pointer}
+    .btn.primary{background:var(--accent);color:white}
+
+    .hero{display:flex;gap:18px;align-items:center;margin-top:18px}
+    .hero .intro{flex:1}
+    .hero p{color:var(--muted);margin-top:8px}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:18px}
+    .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+
+    /* Menu */
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .menu-section h3{margin-top:0}
+    .dish{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #f3e6e4}
+    .dish:last-child{border-bottom:0}
+    .dish .name{font-weight:600}
+    .dish .desc{color:var(--muted);font-size:13px}
+
+    /* Reservation */
+    form .row{display:flex;gap:8px;margin-top:8px}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #ececec;font-size:14px}
+    label{font-size:13px;color:var(--muted)}
+
+    /* Reviews */
+    .reviews{display:flex;flex-direction:column;gap:10px}
+    .review{padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#fff);border:1px solid #f1e8e7}
+    .meta{font-size:13px;color:var(--muted)}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .photo{height:80px;border-radius:8px;background:#f8f4f2}
+
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      .menu-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .hero{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">🌶️</div>
+        <div>
+          <h1>Spice & Flavor</h1>
+          <div style="color:var(--muted);font-size:13px">Authentic Indian cuisine & tradition</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <a class="btn" href="#menu">Menu</a>
+        <a class="btn" href="#reserve">Reserve</a>
+        <a class="btn" href="#reviews">Reviews</a>
+        <a class="btn primary" href="#contact">Order Online</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero card" aria-labelledby="hero-heading">
+        <div class="intro">
+          <h2 id="hero-heading">Authentic flavors. Traditional recipes. Culinary excellence.</h2>
+          <p>Experience the rich tastes of India at Spice & Flavor. Our master chefs prepare traditional dishes with premium spices and fresh ingredients. Join us for lunch or dinner.</p>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <a class="btn primary" href="#reserve">Reserve a Table</a>
+            <a class="btn" href="#menu">See Menu</a>
+          </div>
+        </div>
+        <div style="width:220px">
+          <div style="height:140px;border-radius:10px;background:#fff url('') center/cover no-repeat;display:grid;place-items:center;color:var(--accent);font-weight:700">Our restaurant</div>
+          <div class="gallery" style="margin-top:10px">
+            <div class="photo"></div>
+            <div class="photo"></div>
+            <div class="photo"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section>
+          <div class="card" id="menu">
+            <h2 style="margin-top:0">Menu</h2>
+            <p class="meta">Updated: Dec 4, 2025 • Authentic selection</p>
+
+            <div class="menu-grid">
+              <div class="menu-section">
+                <h3>Appetizers</h3>
+                <div class="dish">
+                  <div>
+                    <div class="name">Samosa (2 pcs)</div>
+                    <div class="desc">Crispy pastry with spiced potato & peas.</div>
+                  </div>
+                  <div class="price">₹180</div>
+                </div>
+
+                <div class="dish">
+                  <div>
+                    <div class="name">Paneer Tikka</div>
+                    <div class="desc">Marinated cottage cheese, tandoori spices.</div>
+                  </div>
+                  <div class="price">₹320</div>
+                </div>
+
+                <div class="dish">
+                  <div>
+                    <div class="name">Chicken 65</div>
+                    <div class="desc">Spiced fried chicken, aromatic spices.</div>
+                  </div>
+                  <div class="price">₹280</div>
+                </div>
+              </div>
+
+              <div class="menu-section">
+                <h3>Main Courses</h3>
+                <div class="dish">
+                  <div>
+                    <div class="name">Butter Chicken</div>
+                    <div class="desc">Tender chicken in creamy tomato sauce.</div>
+                  </div>
+                  <div class="price">₹520</div>
+                </div>
+
+                <div class="dish">
+                  <div>
+                    <div class="name">Palak Paneer</div>
+                    <div class="desc">Cottage cheese in spinach gravy, aromatic spices.</div>
+                  </div>
+                  <div class="price">₹420</div>
+                </div>
+
+                <div class="dish">
+                  <div>
+                    <div class="name">Lamb Biryani</div>
+                    <div class="desc">Fragrant basmati rice with tender lamb pieces.</div>
+                  </div>
+                  <div class="price">₹680</div>
+                </div>
+              </div>
+
+              <div class="menu-section">
+                <h3>Breads & Rice</h3>
+                <div class="dish">
+                  <div>
+                    <div class="name">Naan (Plain)</div>
+                    <div class="desc">Soft leavened bread from tandoor.</div>
+                  </div>
+                  <div class="price">₹100</div>
+                </div>
+
+                <div class="dish">
+                  <div>
+                    <div class="name">Garlic Naan</div>
+                    <div class="desc">Naan topped with fresh garlic & butter.</div>
+                  </div>
+                  <div class="price">₹140</div>
+                </div>
+
+                <div class="dish">
+                  <div>
+                    <div class="name">Jeera Rice</div>
+                    <div class="desc">Basmati rice with cumin seeds.</div>
+                  </div>
+                  <div class="price">₹180</div>
+                </div>
+              </div>
+
+              <div class="menu-section">
+                <h3>Beverages</h3>
+                <div class="dish">
+                  <div>
+                    <div class="name">Mango Lassi</div>
+                    <div class="desc">Sweet yogurt drink with mango pulp.</div>
+                  </div>
+                  <div class="price">₹150</div>
+                </div>
+
+                <div class="dish">
+                  <div>
+                    <div class="name">Masala Chai</div>
+                    <div class="desc">Spiced Indian tea blend.</div>
+                  </div>
+                  <div class="price">₹80</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <a class="btn" href="#reserve">Reserve a table</a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px" id="reviews">
+            <h2 style="margin-top:0">Customer Reviews</h2>
+            <div class="reviews" id="reviewsList">
+              <div class="review" data-index="0">
+                <div style="font-weight:700">Priya M.</div>
+                <div class="meta">Nov 28, 2025 — 5/5</div>
+                <p class="muted">Authentic taste! The butter chicken is absolutely delicious. Highly recommend!</p>
+              </div>
+
+              <div class="review" data-index="1" style="display:none">
+                <div style="font-weight:700">Arjun K.</div>
+                <div class="meta">Nov 15, 2025 — 5/5</div>
+                <p class="muted">Best biryani in town. Amazing flavors and perfect spice balance.</p>
+              </div>
+
+              <div class="review" data-index="2" style="display:none">
+                <div style="font-weight:700">Sneha D.</div>
+                <div class="meta">Oct 30, 2025 — 4/5</div>
+                <p class="muted">Great paneer tikka and warm hospitality. Will visit again soon!</p>
+              </div>
+            </div>
+
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" onclick="prevReview()">Prev</button>
+              <button class="btn" onclick="nextReview()">Next</button>
+              <a class="btn" href="#contact">Write a review</a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px" id="contact">
+            <h2 style="margin-top:0">Contact & Hours</h2>
+            <p class="meta">Mon–Sun: 11:30 AM – 10:30 PM</p>
+            <p class="muted" style="margin-top:8px">456 Curry Lane, Ghaziabad City<br/>Phone: +91 98765 43210</p>
+          </div>
+        </section>
+
+        <aside>
+          <div class="card" id="reserve">
+            <h2 style="margin-top:0">Reserve a Table</h2>
+            <p class="muted">Fill the form below — we will confirm via email (demo).</p>
+            <form onsubmit="handleReservation(event)">
+              <label for="rname">Name</label>
+              <input id="rname" name="name" required />
+
+              <label for="remail" style="margin-top:8px">Email</label>
+              <input id="remail" name="email" type="email" required />
+
+              <div class="row">
+                <div style="flex:1">
+                  <label for="rdate">Date</label>
+                  <input id="rdate" name="date" type="date" required />
+                </div>
+                <div style="flex:1">
+                  <label for="rtime">Time</label>
+                  <input id="rtime" name="time" type="time" required />
+                </div>
+              </div>
+
+              <label for="rparty" style="margin-top:8px">Party size</label>
+              <select id="rparty" name="party">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6+</option>
+              </select>
+
+              <label for="notes" style="margin-top:8px">Notes (optional)</label>
+              <textarea id="notes" name="notes" rows="3"></textarea>
+
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button class="btn primary" type="submit">Request Reservation</button>
+                <button class="btn" type="reset">Reset</button>
+              </div>
+
+              <div id="resMsg" style="margin-top:10px;color:var(--muted);font-size:14px"></div>
+            </form>
+
+            <hr style="margin:12px 0;border:0;border-top:1px solid #f5eceb" />
+            <h3 style="margin:6px 0">Specials</h3>
+            <p class="muted">Weekend lunch buffet with 15+ dishes. Call for reservations.</p>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h3 style="margin-top:0">Gift Cards</h3>
+            <p class="muted">E-gift cards available in ₹500 increments. Redeemable in-restaurant.</p>
+            <div style="margin-top:8px">
+              <button class="btn">Buy Gift Card</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Spice & Flavor • Authentic Indian Cuisine</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleReservation(e){
+      e.preventDefault();
+      const f = e.target;
+      const name = f.name.value.trim();
+      const email = f.email.value.trim();
+      const date = f.date.value;
+      const time = f.time.value;
+      const party = f.party.value;
+      const msg = document.getElementById('resMsg');
+
+      if(!name || !email || !date || !time) {
+        msg.textContent = 'Please complete all required fields.';
+        return;
+      }
+      msg.textContent = `Thanks, ${name}! Your reservation request for ${party} on ${date} at ${time} has been received (demo). We'll confirm via email: ${email}.`;
+      f.reset();
+    }
+
+    let currentReview = 0;
+    const reviews = Array.from(document.querySelectorAll('#reviewsList .review'));
+    function showReview(idx){
+      reviews.forEach((r,i)=> r.style.display = i===idx ? 'block' : 'none');
+    }
+    function nextReview(){ currentReview = (currentReview + 1) % reviews.length; showReview(currentReview); }
+    function prevReview(){ currentReview = (currentReview - 1 + reviews.length) % reviews.length; showReview(currentReview); }
+
+    setInterval(()=> nextReview(), 6000);
+  </script>
+</body>
+</html>
